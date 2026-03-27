@@ -1,0 +1,42 @@
+// This is your Prisma schema file for Document Service
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../../node_modules/.prisma/client-file-service"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum FileCategory {
+  IMAGE
+  DOCUMENT
+  VIDEO
+  AUDIO
+  OTHER
+}
+
+model FileMetadata {
+  id          String           @id @default(uuid())
+  fileName    String
+  storageKey  String
+  mimeType    String
+  size        BigInt
+  description String?
+  expiryDate  DateTime?
+  category    FileCategory @default(OTHER)
+  status      String           @default("active")
+  ownerId     String
+  tags        Json?
+  alertSentAt DateTime? // Track when the last expiry alert was sent
+  sharedWith  Json[]           @default([])
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@index([ownerId])
+  @@index([status])
+  @@index([expiryDate])
+  @@map("file_metadata")
+}

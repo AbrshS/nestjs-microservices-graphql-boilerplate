@@ -1,0 +1,121 @@
+// This is your Prisma schema file for Auth Service
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../../node_modules/.prisma/client-auth-service"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Role {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  level       Int      @default(1) // Up to 10 levels for hierarchical RBAC
+  companyId   String? // Optional: if null, it's a global system role
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  company     Company?     @relation(fields: [companyId], references: [id])
+  permissions Permission[]
+  users       User[]
+
+  @@unique([name, companyId])
+  @@index([companyId])
+  @@map("roles")
+}
+
+model Permission {
+  id          String   @id @default(uuid())
+  action      String // e.g., 'create:user', 'read:settings'
+  description String?
+  roleId      String
+  createdAt   DateTime @default(now())
+
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@index([roleId])
+  @@map("permissions")
+}
+
+enum UserStatus {
+  active
+  inactive
+  suspended
+  pending_verification
+}
+
+enum CompanyStatus {
+  active
+  suspended
+  inactive
+}
+
+model Company {
+  id                    String        @id @default(uuid())
+  name                  String        @unique
+  slug                  String        @unique
+  description           String?
+  logo                  String?
+  website               String?
+  status                CompanyStatus @default(active)
+  email                 String?
+  phone                 String?
+  address               String?
+  city                  String?
+  state                 String?
+  country               String?
+  postalCode            String?
+  settings              Json?
+  /// Encrypted connection string for this tenant's dedicated database.
+  /// Null = use convention-based URL (app_tenant_{id}).
+  databaseUrl           String?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  deletedAt             DateTime?
+
+  users User[]
+  roles Role[]
+
+  @@index([status])
+  @@index([slug])
+  @@map("companies")
+}
+
+enum UserRole {
+  admin
+  manager
+  user
+}
+
+model User {
+  id                     String     @id @default(uuid())
+  email                  String     @unique
+  password               String
+  firstName              String
+  lastName               String
+  role                   UserRole   @default(user)
+  roleId                 String?
+  status                 UserStatus @default(pending_verification)
+  companyId              String
+  phoneNumber            String?
+  isEmailVerified        Boolean    @default(false)
+  emailVerificationToken String?
+  passwordResetToken     String?
+  passwordResetExpires   DateTime?
+  lastLoginAt            DateTime?
+  createdAt              DateTime   @default(now())
+  updatedAt              DateTime   @updatedAt
+
+  company     Company  @relation(fields: [companyId], references: [id])
+  roleProfile Role?    @relation(fields: [roleId], references: [id])
+
+  @@index([email])
+  @@index([status])
+  @@index([companyId])
+  @@index([roleId])
+  @@map("users")
+}

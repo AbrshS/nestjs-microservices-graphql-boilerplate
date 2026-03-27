@@ -1,0 +1,6 @@
+packages:
+  - 'apps/*'
+  - 'libs/*'
+  - 'libs/shared/i18n'
+  - 'libs/shared/proto'
+  - 'libs/shared/events'

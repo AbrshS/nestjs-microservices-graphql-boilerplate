@@ -1,0 +1,19 @@
+{
+  "name": "exceptions",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/shared/exceptions/src",
+  "projectType": "library",
+  "tags": ["type:util", "scope:shared"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/shared/exceptions",
+        "main": "libs/shared/exceptions/src/index.ts",
+        "tsConfig": "libs/shared/exceptions/tsconfig.lib.json",
+        "assets": ["libs/shared/exceptions/*.md"]
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./libs/shared/exceptions"
+    },
+    {
+      "path": "./apps/auth-service-e2e"
+    },
+    {
+      "path": "./libs/shared/contracts"
+    },
+    {
+      "path": "./apps/file-service"
+    },
+    {
+      "path": "./libs/shared/constants"
+    },
+    {
+      "path": "./libs/shared/database"
+    },
+    {
+      "path": "./libs/shared/logging"
+    },
+    {
+      "path": "./libs/shared/config"
+    },
+    {
+      "path": "./apps/auth-service"
+    },
+    {
+      "path": "./libs/shared/core"
+    },
+    {
+      "path": "./libs/shared/auth"
+    },
+    {
+      "path": "./libs/shared/dto"
+    },
+    {
+      "path": "./libs/shared/i18n"
+    },
+    {
+      "path": "./apps/api-gateway"
+    },
+    {
+      "path": "./apps/notification-service-e2e"
+    },
+    {
+      "path": "./apps/notification-service"
+    },
+    {
+      "path": "./apps/audit-log-service-e2e"
+    },
+    {
+      "path": "./apps/audit-log-service"
+    },
+    {
+      "path": "./libs/shared/proto"
+    },
+    {
+      "path": "./libs/shared/events"
+    },
+    {
+      "path": "./libs/shared/proto"
+    }
+  ]
+}

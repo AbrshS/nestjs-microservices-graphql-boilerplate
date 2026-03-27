@@ -1,0 +1,41 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input CreateDocumentInput {
+  description: String
+  expiryDate: String
+  fileName: String!
+  mimeType: String!
+  size: Float!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type DocumentResponse {
+  createdAt: DateTime!
+  description: String
+  expiryDate: DateTime
+  fileName: String!
+  id: String!
+  mimeType: String!
+  ownerId: String!
+  size: Float!
+  status: String!
+  storageKey: String!
+  updatedAt: DateTime!
+}
+
+type Mutation {
+  deleteDocument(id: String!): Boolean!
+  uploadDocument(input: CreateDocumentInput!): DocumentResponse!
+}
+
+type Query {
+  document(id: String!): DocumentResponse!
+  documentDownloadUrl(id: String!): String!
+  health: String!
+}

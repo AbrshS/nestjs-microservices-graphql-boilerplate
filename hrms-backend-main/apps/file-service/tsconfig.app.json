@@ -1,0 +1,109 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "rootDir": "../../",
+    "paths": {
+      "@app/shared-core": [
+        "../../libs/shared/core/src/index.ts"
+      ],
+      "@app/shared-core/*": [
+        "../../libs/shared/core/src/*"
+      ],
+      "@app/shared-exceptions": [
+        "../../libs/shared/exceptions/src/index.ts"
+      ],
+      "@app/shared-exceptions/*": [
+        "../../libs/shared/exceptions/src/*"
+      ],
+      "@app/shared-logging": [
+        "../../libs/shared/logging/src/index.ts"
+      ],
+      "@app/shared-logging/*": [
+        "../../libs/shared/logging/src/*"
+      ],
+      "@app/shared-database": [
+        "../../libs/shared/database/src/index.ts"
+      ],
+      "@app/shared-database/*": [
+        "../../libs/shared/database/src/*"
+      ],
+      "@app/shared/dto": [
+        "../../libs/shared/dto/src/index.ts"
+      ],
+      "@app/shared/dto/*": [
+        "../../libs/shared/dto/src/*"
+      ],
+      "@app/shared-contracts": [
+        "../../libs/shared/contracts/src/index.ts"
+      ],
+      "@app/shared-contracts/*": [
+        "../../libs/shared/contracts/src/*"
+      ],
+      "@app/shared-config": [
+        "../../libs/shared/config/src/index.ts"
+      ],
+      "@app/shared-config/*": [
+        "../../libs/shared/config/src/*"
+      ],
+      "@app/shared/auth": [
+        "../../libs/shared/auth/src/index.ts"
+      ],
+      "@app/shared/auth/*": [
+        "../../libs/shared/auth/src/*"
+      ],
+      "@app/shared/constants": [
+        "../../libs/shared/constants/src/index.ts"
+      ],
+      "@app/shared/constants/*": [
+        "../../libs/shared/constants/src/*"
+      ],
+      "@app/shared-i18n": [
+        "../../libs/shared/i18n/src/index.ts"
+      ],
+      "@app/shared-i18n/*": [
+        "../../libs/shared/i18n/src/*"
+      ]
+    },
+    "outDir": "../../dist/out-tsc",
+    "types": [
+      "node",
+      "multer"
+    ],
+    "tsBuildInfoFile": "../../dist/apps/document-service/tsconfig.app.tsbuildinfo",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "target": "es2021"
+  },
+  "include": [
+    "src/**/*.ts",
+    "../../libs/**/*.ts"
+  ],
+  "exclude": [
+    "out-tsc",
+    "dist",
+    "jest.config.ts",
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts",
+    "eslint.config.js",
+    "eslint.config.cjs",
+    "eslint.config.mjs"
+  ],
+  "references": [
+    {
+      "path": "../../libs/shared/dto/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/shared/core/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/shared/exceptions/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/shared/i18n/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/shared/auth/tsconfig.lib.json"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "name": "file-service",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx webpack-cli build",
+        "args": [
+          "--node-env=production"
+        ],
+        "cwd": "apps/file-service",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "libs/shared/i18n/src/lib/assets",
+            "output": "assets"
+          }
+        ]
+      },
+      "configurations": {
+        "production": {
+          "args": [
+            "--node-env=production"
+          ]
+        },
+        "development": {
+          "args": [
+            "--node-env=development"
+          ]
+        }
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "ts-node -r tsconfig-paths/register --project tsconfig.app.json src/main.ts",
+        "cwd": "apps/file-service"
+      },
+      "configurations": {
+        "production": {
+          "command": "node dist/main.js",
+          "cwd": "apps/file-service"
+        }
+      }
+    },
+    "test": {
+      "options": {
+        "passWithNoTests": true
+      }
+    },
+    "migrate-tenants": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx prisma migrate deploy --schema=prisma/schema.prisma",
+        "cwd": "apps/file-service"
+      }
+    }
+  }
+}

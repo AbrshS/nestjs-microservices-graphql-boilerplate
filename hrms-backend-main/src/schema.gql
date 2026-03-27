@@ -1,0 +1,33 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AiQueryResult {
+  createdAt: DateTime!
+  data: String
+  errorMessage: String
+  executionTime: Int
+  generatedSql: String
+  id: ID!
+  naturalLanguage: String!
+  status: String!
+}
+
+input AskAiInput {
+  query: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Mutation {
+  askAi(input: AskAiInput!): AiQueryResult!
+  exportReport(format: String!, reportId: ID!): String!
+}
+
+type Query {
+  reportingHealthCheck: String!
+  scheduledReports(companyId: ID!): [String!]!
+}

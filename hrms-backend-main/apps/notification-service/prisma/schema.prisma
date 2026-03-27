@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../../node_modules/.prisma/client-notification-service"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum NotificationType {
+  email
+  sms
+  push
+  in_app
+}
+
+enum NotificationStatus {
+  pending
+  sent
+  failed
+  read
+}
+
+model Notification {
+  id          String             @id @default(uuid())
+  companyId   String
+  recipientId String?            // Can be Employee ID or User ID
+  recipient   String             // Target email/phone/token
+  type        NotificationType
+  subject     String?
+  content     String             @db.Text
+  status      NotificationStatus @default(pending)
+  retryCount  Int                @default(0)
+  errorMessage String?          @db.Text
+  metadata    Json?              // For storing event context
+  sentAt      DateTime?
+  readAt      DateTime?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  @@index([companyId])
+  @@index([recipientId])
+  @@index([status])
+  @@map("notifications")
+}

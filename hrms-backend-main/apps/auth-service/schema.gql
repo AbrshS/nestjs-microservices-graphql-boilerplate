@@ -1,0 +1,229 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AuthResponse {
+  accessToken: String!
+  expiresIn: Float!
+  message: String
+  refreshToken: String!
+  requires2FA: Boolean
+  user: UserResponse!
+}
+
+type BackupCodesResponse {
+  backupCodes: [String!]!
+}
+
+input ChangePasswordInput {
+  currentPassword: String!
+  newPassword: String!
+}
+
+type CompanyResponse {
+  createdAt: DateTime!
+  currentEmployees: Float!
+  description: String
+  id: String!
+  logo: String
+  maxEmployees: Float!
+  name: String!
+  slug: String!
+  status: String!
+  tier: String!
+  updatedAt: DateTime!
+  website: String
+}
+
+input CreateCompanyInput {
+  address: String
+  city: String
+  country: String
+  description: String
+  email: String
+  industry: String
+  logoUrl: String
+  name: String!
+  phoneNumber: String
+  postalCode: String
+  slug: String!
+  state: String
+  tier: String
+  website: String
+}
+
+input CreatePermissionInput {
+  action: String!
+  description: String
+  roleId: String!
+}
+
+input CreateRoleInput {
+  companyId: String
+  description: String
+  level: Int! = 1
+  name: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input Enable2FAInput {
+  code: String!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+input LoginWith2FAInput {
+  backupCode: String
+  email: String!
+  password: String!
+  twoFactorCode: String
+}
+
+type Mutation {
+  activateCompany(id: String!): CompanyResponse!
+  changePassword(input: ChangePasswordInput!): Boolean!
+  createCompany(input: CreateCompanyInput!): CompanyResponse!
+  createPermission(input: CreatePermissionInput!): Permission!
+  createRole(input: CreateRoleInput!): Role!
+  deactivateCompany(id: String!): CompanyResponse!
+  deleteCompany(id: String!): Boolean!
+  deleteUser(userId: String!): Boolean!
+  disable2FA(password: String!): Boolean!
+  enable2FA(input: Enable2FAInput!): BackupCodesResponse!
+  login(input: LoginInput!): AuthResponse!
+  loginWith2FA(input: LoginWith2FAInput!): AuthResponse!
+  logout: Boolean!
+  logoutAll: Boolean!
+  refreshToken(input: RefreshTokenInput!): AuthResponse!
+  regenerateBackupCodes: BackupCodesResponse!
+  register(input: RegisterInput!): AuthResponse!
+  removePermission(id: ID!): Permission!
+  removeRole(id: ID!): Role!
+  suspendCompany(id: String!): CompanyResponse!
+  updateCompany(id: String!, input: UpdateCompanyInput!): CompanyResponse!
+  updateProfile(input: UpdateUserInput!): UserResponse!
+  updateRole(id: ID!, input: UpdateRoleInput!): Role!
+  updateUserRole(input: UpdateUserRoleInput!, userId: String!): UserResponse!
+  updateUserStatus(input: UpdateUserStatusInput!, userId: String!): UserResponse!
+  verifyEmail(code: String!): Boolean!
+}
+
+type Permission {
+  action: String!
+  createdAt: DateTime!
+  description: String
+  id: ID!
+  roleId: String!
+}
+
+type Query {
+  companies: [CompanyResponse!]!
+  company(id: String!): CompanyResponse!
+  companyBySlug(slug: String!): CompanyResponse!
+  health: String!
+  profile: UserResponse!
+  role(id: ID!): Role!
+  roles(companyId: ID): [Role!]!
+  twoFactorSetup: TwoFASetupResponse!
+  user(id: String!): UserResponse!
+  userProfile: UserResponse!
+  users: [UserResponse!]!
+  usersByRole(role: String!): [UserResponse!]!
+  usersByStatus(status: String!): [UserResponse!]!
+}
+
+input RefreshTokenInput {
+  refreshToken: String!
+}
+
+input RegisterInput {
+  companyId: String!
+  department: String
+  email: String!
+  firstName: String!
+  lastName: String!
+  password: String!
+  phoneNumber: String
+  position: String
+  role: String
+}
+
+type Role {
+  companyId: String
+  createdAt: DateTime!
+  description: String
+  id: ID!
+  level: Int!
+  name: String!
+  permissions: [Permission]!
+  updatedAt: DateTime!
+}
+
+type TwoFASetupResponse {
+  qrCodeUrl: String!
+  secret: String!
+}
+
+input UpdateCompanyInput {
+  address: String
+  city: String
+  country: String
+  description: String
+  email: String
+  industry: String
+  logoUrl: String
+  name: String
+  phoneNumber: String
+  postalCode: String
+  size: String
+  slug: String
+  state: String
+  website: String
+}
+
+input UpdateRoleInput {
+  description: String
+  level: Int
+  name: String
+}
+
+input UpdateUserInput {
+  department: String
+  firstName: String
+  lastName: String
+  phoneNumber: String
+  position: String
+}
+
+input UpdateUserRoleInput {
+  role: String!
+}
+
+input UpdateUserStatusInput {
+  status: String!
+}
+
+type UserResponse {
+  companyId: String!
+  createdAt: DateTime!
+  department: String
+  email: String!
+  firstName: String!
+  fullName: String!
+  id: String!
+  isEmailVerified: Boolean!
+  lastLoginAt: DateTime
+  lastName: String!
+  phoneNumber: String
+  position: String
+  role: String!
+  status: String!
+  updatedAt: DateTime!
+}

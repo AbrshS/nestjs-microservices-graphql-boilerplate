@@ -1,0 +1,19 @@
+{
+  "name": "logging",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/shared/logging/src",
+  "projectType": "library",
+  "tags": ["type:util", "scope:shared"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/shared/logging",
+        "main": "libs/shared/logging/src/index.ts",
+        "tsConfig": "libs/shared/logging/tsconfig.lib.json",
+        "assets": ["libs/shared/logging/*.md"]
+      }
+    }
+  }
+}

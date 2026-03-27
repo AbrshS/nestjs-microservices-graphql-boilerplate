@@ -1,0 +1,26 @@
+{
+  "name": "auth-service-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "implicitDependencies": ["auth-service"],
+  "projectType": "application",
+  "targets": {
+    "test-e2e": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{e2eProjectRoot}"],
+      "options": {
+        "jestConfig": "apps/auth-service-e2e/jest.config.cts",
+        "passWithNoTests": true
+      }
+    },
+    "e2e": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "npx nx serve auth-service",
+          "npx nx run auth-service-e2e:test-e2e"
+        ],
+        "parallel": true
+      }
+    }
+  }
+}
